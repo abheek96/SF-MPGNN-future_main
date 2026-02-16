@@ -1,0 +1,16 @@
+out_dir: results
+dataset:
+  dir: datasets
+  format: PyG
+  name: Cora
+  task: node
+  task_type: classification
+  transductive: True
+  threshold: 7
+  node_encoder: True
+  node_encoder_name: CoraNode
+  node_encoder_bn: False
+  edge_encoder: False
+  edge_dim: 0
+model:
+  type: drew_gcn

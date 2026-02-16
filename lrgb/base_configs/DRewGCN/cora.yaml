@@ -1,0 +1,59 @@
+out_dir: results
+metric_best: accuracy
+device: 'cuda:0'
+accelerator: 'cuda:0'
+plot_labelwise_acc: True
+plot_acc_vs_deg: True
+dataset:
+  dir: datasets
+  format: PyG
+  name: Cora
+  task: node
+  task_type: classification
+  transductive: True
+  threshold: 7
+  node_encoder: True
+  node_encoder_name: CoraNode
+  use_cc: False
+  node_encoder_bn: True
+  alpha: 0.1
+  rewire_lps: True
+train:
+  mode: custom
+  batch_size: 32   
+  eval_period: 1
+  ckpt_period: 100
+model:
+  type: drew_gcn
+  loss_fun: cross_entropy
+nu: 1
+gnn:
+  layers_pre_mp: 0
+  layers_mp: 4
+  layers_post_mp: 1
+  dim_inner: 256
+  layer_type: gcnconv
+  act: relu
+  residual: False
+  l2norm: False
+  dropout: 0.7
+  # agg: mean
+  normalize_adj: True
+  head: node_head
+  override_dim_feat: False
+  new_dim_feat: 512
+  stage_type: drew_gnn
+optim:
+  optimizer: adam
+  # weight_decay: 0.0001
+  base_lr: 0.001
+  max_epoch: 1000
+  scheduler: none
+  # reduce_factor: 0.5
+  # schedule_patience: 10
+  # min_lr: 1e-5
+wandb:
+  entity: abheek_dhingra-unibwm
+  name: 'DRewGCN-Cora-rewire_lps'
+  project: Structurally-Fair-MPGNNs
+  use: True

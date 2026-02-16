@@ -1,0 +1,65 @@
+out_dir: results
+split: 1234
+metric_best: accuracy
+plot_acc_vs_deg: True
+plot_acc_vs_amp_dmp: True
+plot_acc_vs_labelled_distance: True
+plot_labelwise_acc: False
+device: 'cuda:1'
+accelerator: 'cuda:1'
+dataset:
+  dir: datasets
+  format: PyG
+  name: Cora
+  task: node
+  task_type: classification
+  split_type: 'public'
+  num_train_per_class: 20
+  num_val: 500
+  num_test: 1000
+  split_seed: 345
+  node_encoder: False
+  node_encoder_name: CoraNode
+  use_cc: True
+  threshold: 7
+  amp_dmp_coeff: 1
+  use_khop_exclusive: False
+  pagerank_prob: 0.85
+  rn_base_weight: 0.5
+  rn_scale_weight: 1.0
+train:
+  mode: custom
+  batch_size: 32
+  eval_period: 1
+  ckpt_period: 100
+model:
+  type: custom_gnn
+  loss_fun: cross_entropy
+gnn:
+  layers_pre_mp: 0
+  layers_mp: 2
+  layers_post_mp: 1
+  dim_inner: 512
+  layer_type: gcn_conv
+  act: relu
+  residual: False
+  l2norm: False
+  dropout: 0.6
+  head: node_head
+  override_dim_feat: True
+  new_dim_feat: 512
+optim:
+  optimizer: adam
+  # weight_decay: 5e-4
+  base_lr: 0.001
+  max_epoch: 500
+  # scheduler: reduce_on_plateau
+  scheduler: none
+  # reduce_factor: 0.5
+  # schedule_patience: 10
+  # min_lr: 1e-5
+wandb:
+  entity: abheek_dhingra-unibwm
+  name: 'GCN-Cora'
+  project: Structurally-Fair-MPGNNs
+  use: False

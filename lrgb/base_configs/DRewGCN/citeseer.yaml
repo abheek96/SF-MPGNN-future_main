@@ -1,0 +1,52 @@
+out_dir: results
+metric_best: accuracy
+dataset:
+dir: datasets
+format: PyG
+name: CiteSeer
+task: node
+task_type: classification
+transductive: True
+threshold: 18
+node_encoder: True
+node_encoder_name: CiteSeerNode
+node_encoder_bn: False
+edge_encoder: False
+edge_dim: 0
+train:
+mode: custom
+batch_size: 32   
+eval_period: 1
+ckpt_period: 100
+model:
+type: drew_gcn
+loss_fun: weighted_cross_entropy
+nu: 1
+gnn:
+layers_pre_mp: 0
+layers_mp: 2
+layers_post_mp: 1
+dim_inner: 128
+layer_type: gcnconv
+act: relu
+residual: False
+l2norm: True
+dropout: 0.5
+agg: mean
+normalize_adj: True
+head: example
+stage_type: drew_gnn
+optim:
+optimizer: adam
+weight_decay: 0.0001
+base_lr: 0.001
+max_epoch: 500
+# scheduler: reduce_on_plateau
+# reduce_factor: 0.5
+# schedule_patience: 10
+# min_lr: 1e-5
+wandb:
+entity: abheek_dhingra-unibwm
+name: 'Ndrew-(rewire-test-low_deg)_gcn-cora-k=02-d=128-lr=0.001-drop=0.0'
+project: Structurally-Fair-MPGNNs
+use: False

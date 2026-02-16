@@ -1,0 +1,74 @@
+out_dir: results
+metric_best: accuracy
+device: 'cuda:1'
+accelerator: 'cuda:1'
+dataset:
+  format: PyG
+  name: Cora
+  task: node
+  task_type: classification
+  node_encoder: False
+  node_encoder_name: LapPE
+  node_encoder_name: LapPE
+  node_encoder_bn: True
+  use_cc: False
+  threshold: 0
+  # edge_encoder: True
+  # edge_encoder_name: VOCEdge
+  # edge_encoder_bn: False
+posenc_LapPE:
+  enable: True
+  eigen:
+    laplacian_norm: none
+    eigvec_norm: L2
+    max_freqs: 8
+  model: DeepSet
+  dim_pe: 16
+  layers: 2
+  raw_norm_type: none
+posenc_RWSE:
+  enable: True
+  kernel:
+    times_func: range(1,21)
+  model: Linear
+  dim_pe: 28
+  raw_norm_type: BatchNorm
+train:
+  mode: custom
+  batch_size: 50
+  eval_period: 1
+  ckpt_period: 100
+  eval_smoothing_metrics: True
+model:
+  type: GPSModel
+  loss_fun: weighted_cross_entropy
+gnn:
+  head: node_head
+  layers_pre_mp: 1
+  layers_mp: 10
+  layers_post_mp: 1
+  dim_inner: 512
+  batchnorm: False
+  l2norm: True
+  layer_type: gcn_conv
+  act: relu
+  residual: True
+  dropout: 0.0
+  override_dim_feat: False
+  new_dim_feat: 512
+optim:
+  # optimizer: adamW
+  # weight_decay: 0.0
+  # base_lr: 0.001
+  # max_epoch: 200
+  # scheduler: cosine_with_warmup
+  # num_warmup_epochs: 10
+  optimizer: adam
+  # weight_decay: 5e-4
+  base_lr: 0.001
+  max_epoch: 500
+  # scheduler: reduce_on_plateau
+  scheduler: none
+wandb:
+  use: False
+  project: Structurally-Fair-MPGNNs
